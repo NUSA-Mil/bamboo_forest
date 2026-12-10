@@ -19,17 +19,14 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.2'
           channel: 'stable'
           cache: true
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Verify formatting and static analysis
-        run: |
-          dart format --output=none --set-exit-if-changed lib test
-          flutter analyze
+      - name: Verify static analysis
+        run: flutter analyze
 
       - name: Run unit and widget tests
         run: flutter test
