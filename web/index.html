@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Бамбуковый лес — информационная система китайского ресторана">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бамбуковый лес — Ресторан китайской кухни</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1c241b;
+    }
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #f4f7f2;
+      z-index: 9999;
+      transition: opacity 0.25s ease-out;
+    }
+    .splash-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2e6f40;
+      margin-bottom: 6px;
+    }
+    .splash-subtitle {
+      font-size: 14px;
+      color: #526050;
+      margin-bottom: 22px;
+    }
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 4px solid #d5e3d6;
+      border-top-color: #2e6f40;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash-screen">
+    <div class="splash-title">Бамбуковый лес</div>
+    <div class="splash-subtitle">Загрузка информационной системы ресторана...</div>
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      const splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.style.opacity = '0';
+        setTimeout(() => splash.remove(), 260);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
