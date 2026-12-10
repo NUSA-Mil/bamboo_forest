@@ -47,3 +47,4 @@ app.*.map.json
 
 backend/pb_data/
 backend/pocketbase.exe
+backend/
